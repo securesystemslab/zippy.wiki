@@ -6,13 +6,13 @@ Because of the commonalities on project setup, this introduction borrows materia
 
 ## System Requirements
 
-ZipPy is developed and tested on Mac OS X (10.11/10.10). Building on Windows is currently not supported.
+ZipPy is developed and tested on Mac OS X (10.11/10.10) and Linux Ubuntu 14.04. Building on Windows is currently not supported.
 
-To build and run ZipPy, you need a [Latest JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and a C/C++ compiler tool chain. You also need to use the `mx` (`mx`) build tool, which is used in all projects built around Graal. `mx` requires Python 2.7 (not exactly ZipPy at this point...).
+To build and run ZipPy, you need a [Latest labsJDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html) and a C/C++ compiler tool chain. You also need to use the `mx` (`mx`) build tool, which is used in all projects built around Graal. `mx` requires Python 2.7 (not exactly ZipPy at this point...).
 
 ## Getting ZipPy
 
-1. Clone `mx v5.14.0`: `git clone https://github.com/graalvm/mx.git`
+1. Clone `mx`: `git clone https://github.com/graalvm/mx.git`
 2. Append the `mx` directory to your `PATH`.
 
 ZipPy requires Graal.
@@ -20,11 +20,9 @@ Both projects are hosted in different repositories.
 To obtain both, use the multiple-repository support in `mx`, create a directory, e.g., `r`, that serves as the project root. We will refer to this as `$ZIPPY_HOME` in what follows.
 
     $ cd $ZIPPY_HOME
-    $ mx -v sclone https://bitbucket.org/ssllab/zippy
+    $ git clone https://github.com/securesystemslab/zippy.git
 
-After this, you should find two directories called `zippy` and `graal` in the project root. Note that the `-v` is optional, and shows the actual `hg` commands being invoked by `mx`. Note that mx first downloaded `zippy` and then, using the information in the `mx.zippy/imports` file, downloaded a specific revision of Graal.
-
-If you are using Java 8 to build, you should create a file `$ZIPPY_HOME/zippy/mx.zippy/env` and add the following line of text:
+Install the most recent [labsJDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html) to build, you should create a file `$ZIPPY_HOME/zippy/mx.zippy/env` and add the following line of text:
 
     JAVA_HOME=<path to Java 8 home>
     DEFAULT_VM=jvmci
@@ -33,7 +31,7 @@ If you are using Java 8 to build, you should create a file `$ZIPPY_HOME/zippy/mx
 
 If your starting point is an existing checkout of ZipPy, please refer to the following steps.
 
-First make sure that you have `mx` installed (refer to the section above to installed it).
+First make sure that you have `mx` installed (refer to the section above to installed it) and updated `cd $MX_HOME; git pull`.
 
 Pick or create a project directory referred as `$ZIPPY_HOME` (not the actual name, name it as you want) and move your ZipPy checkout to `$ZIPPY_HOME/zippy`.
 This is necessary because `mx`'s default _suite model_ is _sibling model_, which means that imported suites are placed with the primary suite under the same directory (`$ZIPPY_HOME`). It is better to keep the entire project in its own directory (`$ZIPPY_HOME`).
@@ -44,11 +42,6 @@ Download imported suites:
     $ mx spull
 
 Now you should have `zippy`, `truffle`, `graal-core` and `jvmci` under the project root.
-Alternatively you can also use the `--primary-suite-path` option to specify the path of `zippy`.
-
-    $ cd $ZIPPY_HOME
-    $ mx -v --primary-suite-path zippy spull
-
 If everything looks good at this point, you should be able to move on to the building step.
 
 ## More about mx
@@ -89,7 +82,7 @@ The subproject `edu.uci.python.test` includes a set of tests that we currently u
 
 ## Benchmarking
 
-Benchmarks are located in the subproject `zippy/benchmark`. One can use the `mx python` command to run each benchmark separately.
+Benchmarks are located in `zippy/benchmark`. One can use the `mx python` command to run each benchmark separately.
 
 ## Build Status
 -------
