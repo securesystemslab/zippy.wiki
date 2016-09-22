@@ -8,7 +8,7 @@ Because of the commonalities on project setup, this introduction borrows materia
 
 ZipPy is developed and tested on Mac OS X (10.11/10.10) and Linux Ubuntu 14.04. Building on Windows is currently not supported.
 
-To build and run ZipPy, you need a [Latest labsJDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html) and a C/C++ compiler tool chain. You also need to use the `mx` (`mx`) build tool, which is used in all projects built around Graal. `mx` requires Python 2.7 (not exactly ZipPy at this point...).
+To build and run ZipPy, you need a [Latest labsJDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html). You also need to use the `mx` (`mx`) build tool, which is used in all projects built around Graal. `mx` requires Python 2.7 (not exactly ZipPy at this point...).
 
 ## Getting ZipPy
 
