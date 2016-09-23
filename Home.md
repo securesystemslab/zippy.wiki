@@ -69,7 +69,7 @@ $ export JAVA_HOME=/path/to/jdk
 
 2. Install **JVMCI JDK** by ether:
   * Download and install [JVMCI JDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html) binary.
-  * Build JVMCI from source (requires standard JDK):
+  * Build JVMCI from source (requires standard JDK and a C/C++ compiler tool chain):
 
   ```sh
     $ cd $ZIPPY_HOME
