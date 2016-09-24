@@ -160,7 +160,12 @@ Benchmarks are located in `zippy/benchmark`. One can use the `mx python` command
 ## Build Status
 -------
 
-[![Build Status](https://travis-ci.org/qunaibit/zippy-mirror.svg?branch=master)](https://travis-ci.org/qunaibit/zippy-mirror)
+## ZipPy [![Build Status](https://travis-ci.org/securesystemslab/zippy.svg?branch=master)](https://travis-ci.org/securesystemslab/zippy) ##
+
+|                 | Standard JVM  | Graal JVM   |
+| :------------------: |:-------------:| :----------:|
+| Linux Ubuntu 14.04.4  | [![Build Status](https://badges.herokuapp.com/travis/securesystemslab/zippy?env=ZIPPY_JDK_TYPE=STANDARD_LINUX&label=Standard%20JVM)](https://travis-ci.org/securesystemslab/zippy)  | [![Build Status](https://badges.herokuapp.com/travis/securesystemslab/zippy?env=ZIPPY_JDK_TYPE=GRAALJVM_LINUX&label=Graal%20JVM)](https://travis-ci.org/securesystemslab/zippy) |
+| Mac OSX 10.11 | [![Build Status](https://badges.herokuapp.com/travis/securesystemslab/zippy?env=ZIPPY_JDK_TYPE=STANDARD_OSX&label=Standard%20JVM)](https://travis-ci.org/securesystemslab/zippy)  | [![Build Status](https://badges.herokuapp.com/travis/securesystemslab/zippy?env=ZIPPY_JDK_TYPE=GRAALJVM_OSX&label=Graal%20JVM)](https://travis-ci.org/securesystemslab/zippy) |
 
 -------
 ## Contribution
