@@ -68,6 +68,9 @@ If everything looks good at this point, you should be able to move on to the bui
   ```
 2. Install **JVMCI JDK** by ether:
   * Download and install [JVMCI JDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html) binary.
+  ```sh
+    $ export JVMCI_HOME=/path/to/jvmci_jdk
+  ```
   * Build JVMCI from source (requires standard JDK and a C/C++ compiler tool chain):
   ```sh
     $ cd $ZIPPY_HOME
