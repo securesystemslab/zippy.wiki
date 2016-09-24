@@ -62,15 +62,13 @@ If everything looks good at this point, you should be able to move on to the bui
 
 ### Using Graal JVM (recommended):
 
-1. Install the most recent [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and store its path on `$JAVA_HOME`.
-```sh
-$ export JAVA_HOME=/path/to/jdk
-```
-
+1. Install the most recent [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and store its path on `$JAVA_HOME`:
+  ```sh
+    $ export JAVA_HOME=/path/to/jdk
+  ```
 2. Install **JVMCI JDK** by ether:
   * Download and install [JVMCI JDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html) binary.
   * Build JVMCI from source (requires standard JDK and a C/C++ compiler tool chain):
-
   ```sh
     $ cd $ZIPPY_HOME
     $ hg clone http://hg.openjdk.java.net/graal/graal-jvmci-8
@@ -79,17 +77,26 @@ $ export JAVA_HOME=/path/to/jdk
     $ mx build
     $ export JVMCI_HOME=$(mx jdkhome)
   ```
-
 3. Clone and build `graal-core`:
-```sh
-  $ cd $ZIPPY_HOME
-  $ git clone https://github.com/graalvm/graal-core.git
-  $ echo "JAVA_HOME=$JVMCI_HOME" > $ZIPPY_HOME/graal-core/mx.graal-core/env
-  $ echo "DEFAULT_VM=server" >> $ZIPPY_HOME/graal-core/mx.graal-core/env
-  $ cd graal-core
-  $ git checkout tags/graal-vm-0.15
-  $ mx build
-```
+
+  ```sh
+    $ cd $ZIPPY_HOME
+    $ git clone https://github.com/graalvm/graal-core.git
+    $ echo "JAVA_HOME=$JVMCI_HOME" > $ZIPPY_HOME/graal-core/mx.graal-core/env
+    $ echo "DEFAULT_VM=server" >> $ZIPPY_HOME/graal-core/mx.graal-core/env
+    $ cd graal-core
+    $ git checkout tags/graal-vm-0.15
+    $ mx build
+  ```
+4. Add environment variables to `ZipPy` to make it aware of `Graal JVM`:
+
+  ```sh
+    $ echo "JAVA_HOME=$JVMCI_HOME" > $ZIPPY_HOME/zippy/mx.zippy/env
+    $ echo "DEFAULT_VM=server" >> $ZIPPY_HOME/zippy/mx.zippy/env
+    $ echo "DEFAULT_DYNAMIC_IMPORTS=graal-core" >> $ZIPPY_HOME/zippy/mx.zippy/env
+    $ echo "ZIPPY_MUST_USE_GRAAL=1" >> $ZIPPY_HOME/zippy/mx.zippy/env
+  ```
+
 >Now you should have `zippy`, `truffle`, `graal-core` and `graal-jvmci-8` under the project root `$ZIPPY_HOME`.
 
 ## Building ZipPy
