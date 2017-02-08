@@ -77,6 +77,7 @@ If everything looks good at this point, you should be able to move on to the bui
     $ hg clone http://hg.openjdk.java.net/graal/graal-jvmci-8
     $ echo "JAVA_HOME=$JAVA_HOME" > $ZIPPY_HOME/graal-jvmci-8/mx.jvmci/env
     $ cd graal-jvmci-8
+    $ hg update jvmci-0.23
     $ mx build
     $ export JVMCI_HOME=$(mx jdkhome)
   ```
