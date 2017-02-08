@@ -88,6 +88,7 @@ If everything looks good at this point, you should be able to move on to the bui
     $ echo "JAVA_HOME=$JVMCI_HOME" > $ZIPPY_HOME/graal-core/mx.graal-core/env
     $ echo "DEFAULT_VM=server" >> $ZIPPY_HOME/graal-core/mx.graal-core/env
     $ cd graal-core
+    $ git checkout graal-vm-0.20
     $ mx build
   ```
 4. Add environment variables to `ZipPy` to make it aware of `Graal JVM`:
@@ -178,6 +179,6 @@ No lawyer BS. Simply raise an issue or submit a pull request when you feel like 
 
 ## Author
 
-Wei Zhang, Twitter, Inc.
+Wei Zhang, Facebook, Inc.
 
 Mohaned Qunaibit, University of California Irvine
