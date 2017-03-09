@@ -2,8 +2,6 @@
 
 ZipPy is a work in progress Python 3 implementation as one of the Truffle languages. It currently borrows the same project setup as [FastR](https://github.com/graalvm/fastr), in which the guest language code is managed in its own repository splitting ZipPy and Graal in two different repositories. This arrangement is made possible by [`mx`](https://github.com/graalvm/mx).
 
-Because of the commonalities on project setup, this introduction borrows materials from the [FastR](https://github.com/graalvm/fastr).
-
 ## System Requirements
 
 ZipPy is developed and tested on Mac OS X (10.11/10.10) and Linux Ubuntu 14.04.
@@ -60,48 +58,8 @@ $ export JAVA_HOME=/path/to/jdk
 If everything looks good at this point, you should be able to move on to the building step.
 
 
-### Using Graal JVM (recommended):
+### [Using Graal JVM (recommended)](https://github.com/securesystemslab/zippy/tree/master/doc/graal.md)
 
-1. Install the most recent [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and store its path on `$JAVA_HOME`:
-  ```sh
-    $ export JAVA_HOME=/path/to/jdk
-  ```
-2. Install **JVMCI JDK** by ether:
-  * Download and install [JVMCI JDK 8](http://www.oracle.com/technetwork/oracle-labs/program-languages/downloads/index.html) binary.
-  ```sh
-    $ export JVMCI_HOME=/path/to/jvmci_jdk
-  ```
-  * Build JVMCI from source (requires standard JDK and a C/C++ compiler tool chain):
-  ```sh
-    $ cd $ZIPPY_HOME
-    $ hg clone http://hg.openjdk.java.net/graal/graal-jvmci-8
-    $ echo "JAVA_HOME=$JAVA_HOME" > $ZIPPY_HOME/graal-jvmci-8/mx.jvmci/env
-    $ cd graal-jvmci-8
-    $ hg update jvmci-0.23
-    $ mx build
-    $ export JVMCI_HOME=$(mx jdkhome)
-  ```
-3. Clone and build `graal-core`:
-
-  ```sh
-    $ cd $ZIPPY_HOME
-    $ git clone https://github.com/graalvm/graal-core.git
-    $ echo "JAVA_HOME=$JVMCI_HOME" > $ZIPPY_HOME/graal-core/mx.graal-core/env
-    $ echo "DEFAULT_VM=server" >> $ZIPPY_HOME/graal-core/mx.graal-core/env
-    $ cd graal-core
-    $ git checkout graal-vm-0.20
-    $ mx build
-  ```
-4. Add environment variables to `ZipPy` to make it aware of `Graal JVM`:
-
-  ```sh
-    $ echo "JAVA_HOME=$JVMCI_HOME" > $ZIPPY_HOME/zippy/mx.zippy/env
-    $ echo "DEFAULT_VM=server" >> $ZIPPY_HOME/zippy/mx.zippy/env
-    $ echo "DEFAULT_DYNAMIC_IMPORTS=graal-core" >> $ZIPPY_HOME/zippy/mx.zippy/env
-    $ echo "ZIPPY_MUST_USE_GRAAL=1" >> $ZIPPY_HOME/zippy/mx.zippy/env
-  ```
-
->Now you should have `zippy`, `truffle`, `graal-core` and `graal-jvmci-8` under the project root `$ZIPPY_HOME`.
 
 ## Building ZipPy
 
@@ -113,14 +71,6 @@ To build a suite and the suites it depends on, the `mx build` command is used:
 ```
 
 The first build will also download various required libraries, so there must be a network connection.
-
-> When using **Graal JVM**:
-
-> On the first build, the build script might prompt you for a VM configuration to build.
-
-> In general, choosing the `server` configuration is advised.
-
-> For details, see [Graal Instructions](https://wiki.openjdk.java.net/display/Graal/Instructions).
 
 
 ### With an existing ZipPy checkout:
